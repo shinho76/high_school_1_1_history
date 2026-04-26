@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국사 플래시 퀴즈 100</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="confetti-container" id="confettiContainer"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🎯 한국사 플래시 퀴즈</h1>
+            <p>100문제 중 10문제씩 무작위 출제 | 카드를 클릭하면 힌트가 나타납니다</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-label">문제 번호</div>
+                <div class="stat-value"><span id="currentQuestion">1</span>/10</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">정답 수</div>
+                <div class="stat-value" id="correctCount">0</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">점수</div>
+                <div class="stat-value"><span id="currentScore">0</span>점</div>
+            </div>
+        </div>
+
+        <div class="quiz-content" id="quizContent">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+
+            <div class="flip-card-container">
+                <div class="flip-card" id="flipCard" onclick="toggleFlip()">
+                    <div class="flip-card-front">
+                        <div class="question-number" id="questionNumberFront"></div>
+                        <div id="questionText"></div>
+                        <div class="flip-hint">💡 클릭하면 힌트 보기</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <div id="hintText"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="options" id="optionsContainer"></div>
+
+            <div class="quiz-buttons">
+                <button class="btn btn-secondary" onclick="newQuiz()">🔄 새 문제 10개</button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>다음 문제 →</button>
+            </div>
+        </div>
+
+        <div class="final-score" id="finalScore">
+            <div class="score-circle">
+                <div class="score-value" id="finalScoreValue">0</div>
+                <div class="score-label">점</div>
+            </div>
+            <div class="score-text">퀴즈 완료! 🎉</div>
+            <div class="score-detail">
+                <span id="finalCorrect">0</span>개 정답 / 10개 문제
+            </div>
+            <button class="btn btn-primary" onclick="newQuiz()" style="max-width: 300px; margin: 0 auto;">
+                🔄 다시 시작하기
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
